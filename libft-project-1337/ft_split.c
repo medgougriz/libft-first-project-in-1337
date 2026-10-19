@@ -6,7 +6,7 @@
 /*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/19 13:41:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/19 20:37:38 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/19 20:43:29 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,10 @@ char	**ft_split(char const *s, char c)
 	size = ft_count_size(s, c);
 	p1 = malloc((size + 1) * sizeof(char *));
 	if(!p1)
+	{
+		free(p);
 		return (NULL);
+	}
 	ft_addtoarr(s, p, p1, size);
 	return (p1);
 }
