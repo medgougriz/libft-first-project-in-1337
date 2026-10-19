@@ -6,7 +6,7 @@
 /*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 18:25:18 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/18 20:13:48 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/19 09:59:06 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	}
 	else
 	{
+		if (start + len > len_s)
+			len = len_s - start;
 		p = malloc((len * sizeof(char)) + 1);
 		while (i < len)
         	{
