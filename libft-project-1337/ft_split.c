@@ -6,28 +6,35 @@
 /*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/19 13:41:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/19 20:06:07 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/19 20:37:38 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-size_t	ft_count_size(const char *s, size_t len)
+size_t	ft_count_size(const char *s, char c)
 {
 	size_t	i;
-	size_t	size;
+	size_t count;
+	size_t	words;
 
 	i = 0;
-	size = 0;
-	while (i <= len)
+	count = 0;
+	words = 0;
+	while (s[i])
 	{
-		if(s[i] == '\0')
+		if(s[i] != c && !words)
 		{
-			size += 1;
+			words = 1;
+			count += 1;
+		}
+		else if (s[i] == c)
+		{
+			words = 0;
 		}
 		i++;
 	}
-	return (size);
+	return (count);
 }
 
 void	ft_addtoarr(const char *s, char *p, char **p1, size_t size)
@@ -82,7 +89,7 @@ char	**ft_split(char const *s, char c)
 	if (!p)
 		return (NULL);
 	ft_createstring(s, p, c);
-	size = ft_count_size(p, ft_strlen(s));
+	size = ft_count_size(s, c);
 	p1 = malloc((size + 1) * sizeof(char *));
 	if(!p1)
 		return (NULL);
