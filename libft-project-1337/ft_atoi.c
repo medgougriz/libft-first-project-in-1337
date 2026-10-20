@@ -6,7 +6,7 @@
 /*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/17 18:36:09 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/17 19:10:00 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/20 11:17:34 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	ft_atoi(const char *nptr)
 {
 	size_t	i;
-	size_t	sign;
+	int	sign;
 	long	result;
 
 	i = 0;
@@ -27,6 +27,10 @@ int	ft_atoi(const char *nptr)
 		i++;
 	while (nptr[i] == '-' || nptr[i] == '+')
 	{
+		if (nptr[i + 1] == '-' || nptr[i + 1] == '+')
+		{
+			return (0);
+		}
 		if (nptr[i] == '-')
 		{
 			sign = -sign;
