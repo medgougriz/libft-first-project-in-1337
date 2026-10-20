@@ -6,7 +6,7 @@
 /*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/17 15:05:35 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/17 18:27:28 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/20 20:18:21 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,8 @@ char	*ft_strnstr(const char *big, const char *little, size_t len)
 		{
 			j++;
 		}
-		if (little == '\0')
-			return ((char *) &big[i])
+		if (little[j] == '\0')
+			return ((char *) &big[i]);
 		i++;
 	}
 	return (NULL);

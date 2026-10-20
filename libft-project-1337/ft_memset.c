@@ -6,7 +6,7 @@
 /*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 11:58:10 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/16 11:57:08 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/18 16:25:43 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void	*ft_memset(void *s, int c, size_t n)
 
 #include <stdio.h>
 
-int main(void)
+/*int main(void)
 {
     int v = 5;
 
@@ -53,4 +53,4 @@ int main(void)
     printf("%d\n", v);
 
     return 0;
-}
+}*/

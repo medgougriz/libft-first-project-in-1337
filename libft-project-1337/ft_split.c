@@ -6,7 +6,7 @@
 /*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/19 13:41:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/19 20:43:29 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/20 15:01:44 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,65 +37,69 @@ size_t	ft_count_size(const char *s, char c)
 	return (count);
 }
 
-void	ft_addtoarr(const char *s, char *p, char **p1, size_t size)
+int	ft_createstrings(char **arr, int place, size_t buffer)
 {
-	size_t	i;
-	size_t	j;
+	int	i;
 
 	i = 0;
-        j = 0;
-        while (j < ft_strlen(s) && p[j] == '\0')
-                j++;
-        while(i < size)
-        {
-                p1[i] = &p[j];
-                i++;
-                while (j < ft_strlen(s) && p[j] != '\0')
-                        j++;
-                while (j < ft_strlen(s) && p[j] == '\0')
-                        j++;
-        }
-        p1[i] = NULL;
+	arr[place] = malloc(buffer);
+	if (arr[place] == NULL)
+	{
+		while (i < place)
+		{
+			free(arr[i]);
+			i++;
+		}
+	free(arr);
+	return (1);
+	}
+	return (0);
 }
 
-void	ft_createstring(const char *s, char *p, char c)
+// return 0 if all malloc fine otherwise return 1
+int	ft_countchar(char **arr, char const *s, char c)
 {
 	size_t	i;
-	size_t	j;
+	int	j;
+	size_t	len;
 
 	i = 0;
 	j = 0;
-	while(s[i])
-        {
-                if (s[i] == c)
-                        p[j] = '\0';
-                else
-                        p[j] = s[i];
-                i++;
-                j++;
-        }
-        p[j] = '\0';
+	while (s[i])
+	{
+		len = 0;
+		while (s[i] == c && s[i])
+			i++;
+		while (s[i] != c && s[i])
+		{
+			len++;
+			i++;
+		}
+		if (len)
+		{
+			if (ft_createstrings(arr, j, len + 1))
+				return (1);
+			ft_strlcpy(arr[j], &s[i - len], len + 1);
+			j++;
+		}
+	}
+	return (0);
 }
 
 char	**ft_split(char const *s, char c)
 {
 	size_t	size;
-	char	*p;
-	char	**p1;
+	char	**arr;
 
-	if(!s)
-                return (NULL);
-	p = malloc((ft_strlen(s) * sizeof(char)) + 1);
-	if (!p)
-		return (NULL);
-	ft_createstring(s, p, c);
+
 	size = ft_count_size(s, c);
-	p1 = malloc((size + 1) * sizeof(char *));
-	if(!p1)
+	arr = malloc((size + 1) * sizeof(char *));
+	if(!arr)
 	{
-		free(p);
 		return (NULL);
 	}
-	ft_addtoarr(s, p, p1, size);
-	return (p1);
+	arr[size] = NULL;
+	if (ft_countchar(arr, s, c))
+		return (NULL);
+	return (arr);
 }
