@@ -6,56 +6,53 @@
 /*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 16:31:54 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/20 20:48:00 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/21 11:44:53 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
+int	ft_is_in_set(char c, const char *set)
+{
+	size_t	i;
+
+	i = 0;
+	while (set[i])
+	{
+		if (c == set[i])
+		{
+			return (1);
+		}
+		i++;
+	}
+	return (0);
+}
+
 char	*ft_strtrim(char const *s1, char const *set)
 {
 	size_t	i;
-	size_t	j;
-	size_t	k;
 	size_t	len;
+	size_t	size;
 	char	*p;
 
 	i = 0;
+	len = 0;
+	size = 0;
 	if (!s1 || !set)
 		return (NULL);
-	len = ft_strlen(s1);
-	while (s1[i])
+	len = ft_strlen(s1); // len = ft_strlen(s1) - 1 we have problem here if the s1 is "" and it well be 0 - 1 and this overflow because size_t > 0;
+	while (s1[i] && ft_is_in_set(s1[i], set)) //or add  && ft_is_in_set(s1[i], set) and just i++;
 	{
-		j = 0;
-		while (set[j] && s1[i + j] == set[j])
-		{
-			j++;
-		}
 		i++;
 	}
-	while (s1[len - 1])
+	while (len > i && s1[len - 1] && ft_is_in_set(s1[len - 1], set)) //or like the the first commontair because of size_t is more than 0 and for that we cheack len is more than i for len - 1;
 	{
-		j = ft_strlen(set) - 1;
-		k = 0;
-		while (set[j] && s1[len - 1 - j] == set[j])
-		{
-			j--;
-			k++;
-		}
 		len--;
 	}
-	size = len - i - k;
+	size = len - i;
 	p = malloc(size * sizeof(char) + 1);
 	if(!p)
 		return (NULL);
-	k = 0;
-	while (s1[i])
-	{
-		p[k] = s1[j];
-		k++;
-		i++;
-	}
-	p[k] = '\0';
-
-	return (NULL);
+	ft_strlcpy(p, &s1[i], size + 1); // s1[i] is address of the first caracter to copie and len - i is the size;
+	return (p);
 }
