@@ -6,7 +6,7 @@
 /*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 14:23:25 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/22 14:46:41 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/22 16:14:21 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ void	ft_putstr_fd(char *s, int fd)
 	size_t	len;
 
 	i = 0;
+	if (!s)
+		return ;
 	len = ft_strlen(s);
 	while(i < len)
 	{
