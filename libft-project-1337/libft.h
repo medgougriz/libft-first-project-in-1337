@@ -6,7 +6,7 @@
 /*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/13 11:09:34 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/24 09:50:54 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/24 11:18:50 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,13 @@
 # include <stdlib.h>
 # include <stdint.h>
 # include <unistd.h>
+
+typedef struct  s_list
+{
+        void    *content;
+        struct  s_list *next;
+}       t_list;
+
 
 int		ft_isalpha(int c);
 int		ft_isdigit(int c);
@@ -50,11 +57,7 @@ void	ft_striteri(char *s, void (*f)(unsigned int, char*));
 void	ft_putchar_fd(char c, int fd);
 void	ft_putstr_fd(char *s, int fd);
 void	ft_putendl_fd(char *s, int fd);
-
-typedef struct	s_list
-{
-	void 	*content;
-	struct 	s_list *next;
-}	t_list;
+t_list	*ft_lstnew(void *content);
+void	ft_lstadd_front(t_list **lst, t_list *new);
 
 #endif
