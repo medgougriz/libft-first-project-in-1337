@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isascii.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/12 12:48:06 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/12 14:11:16 by mgougriz         ###   ########.fr       */
+/*   Created: 2026/10/25 17:27:45 by mgougriz          #+#    #+#             */
+/*   Updated: 2026/10/25 17:34:09 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 int	ft_isascii(int c)
 {
-	if (c <= 127 && c >= 0)
+	if (c <= 127 && c >= 0) //EOF to3alaj til9aiyan;
 	{
 		return (1);
 	}

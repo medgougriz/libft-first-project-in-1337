@@ -6,18 +6,20 @@
 /*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 10:46:58 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/24 11:12:24 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/25 20:51:57 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdio.h>
+#include <string.h>
 #include "libft.h"
-
-void    toupperthefirstletter(unsigned int i, char* c);
 
 int	main(void)
 {
-	char	name[] = "abcabcabc";
-	printf("%s",ft_strtrim(name, "abc"));
+	char	buf[6] = "hello";
+	char	buf2[6];
+
+	printf("%s\n",(char *)memcpy(buf2, buf, 6));
+	printf("%s",(char *)ft_memcpy(buf2, buf, 6));
 	return (0);
 }
