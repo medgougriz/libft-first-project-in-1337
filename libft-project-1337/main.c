@@ -6,7 +6,7 @@
 /*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 10:46:58 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/25 20:51:57 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/26 10:04:05 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,10 @@
 
 int	main(void)
 {
-	char	buf[6] = "hello";
-	char	buf2[6];
+	//char	buf[6] = "hello";
+	//char	buf2[6];
 
-	printf("%s\n",(char *)memcpy(buf2, buf, 6));
-	printf("%s",(char *)ft_memcpy(buf2, buf, 6));
+	printf("%zu\n",ft_strlcpy(NULL, "HELLO", 0));
+	printf("%zu",ft_strlcpy(NULL, "HELLO", 0));
 	return (0);
 }
