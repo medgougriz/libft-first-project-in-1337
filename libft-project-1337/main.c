@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 10:46:58 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/26 10:04:05 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/27 18:53:10 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,8 @@
 
 int	main(void)
 {
-	//char	buf[6] = "hello";
-	//char	buf2[6];
 
-	printf("%zu\n",ft_strlcpy(NULL, "HELLO", 0));
-	printf("%zu",ft_strlcpy(NULL, "HELLO", 0));
+	printf("%zu\n",ft_strlcpy(NULL, "HELLO", 10));
+	printf("%zu",strlcpy(NULL, "HELLO", 10));
 	return (0);
 }

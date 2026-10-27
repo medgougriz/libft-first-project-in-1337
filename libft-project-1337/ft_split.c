@@ -3,19 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/19 13:41:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/20 15:01:44 by mgougriz         ###   ########.fr       */
+/*   Created: 2026/10/27 16:47:15 by mgougriz          #+#    #+#             */
+/*   Updated: 2026/10/27 20:51:48 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-size_t	ft_count_size(const char *s, char c)
+static size_t	ft_count_size(const char *s, char c)
 {
 	size_t	i;
-	size_t count;
+	size_t	count;
 	size_t	words;
 
 	i = 0;
@@ -23,7 +23,7 @@ size_t	ft_count_size(const char *s, char c)
 	words = 0;
 	while (s[i])
 	{
-		if(s[i] != c && !words)
+		if (s[i] != c && !words)
 		{
 			words = 1;
 			count += 1;
@@ -37,7 +37,7 @@ size_t	ft_count_size(const char *s, char c)
 	return (count);
 }
 
-int	ft_createstrings(char **arr, int place, size_t buffer)
+static int	ft_createstrings(char **arr, int place, size_t buffer)
 {
 	int	i;
 
@@ -50,17 +50,16 @@ int	ft_createstrings(char **arr, int place, size_t buffer)
 			free(arr[i]);
 			i++;
 		}
-	free(arr);
-	return (1);
+		free(arr);
+		return (1);
 	}
 	return (0);
 }
 
-// return 0 if all malloc fine otherwise return 1
-int	ft_countchar(char **arr, char const *s, char c)
+static int	ft_countchar(char **arr, char const *s, char c)
 {
 	size_t	i;
-	int	j;
+	int		j;
 	size_t	len;
 
 	i = 0;
@@ -91,10 +90,9 @@ char	**ft_split(char const *s, char c)
 	size_t	size;
 	char	**arr;
 
-
 	size = ft_count_size(s, c);
 	arr = malloc((size + 1) * sizeof(char *));
-	if(!arr)
+	if (!arr)
 	{
 		return (NULL);
 	}

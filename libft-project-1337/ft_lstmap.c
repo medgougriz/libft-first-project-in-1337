@@ -6,37 +6,11 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/26 20:29:53 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/27 10:51:13 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/27 20:51:48 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-
-void	*ft_change(void *content)
-{
-	char	*p;
-	size_t	i;
-
-	if (!content)
-		return (NULL);
-	p = strdup((char *)content);
-	if (!p)
-		return (NULL);
-	i = 0;
-	while (p[i])
-	{
-		if (p[i] <= 'z' && p[i] >= 'a')
-			p[i] -= 32;
-		i++;
-	}
-	return((void *)p);
-}
-
-void	ft_free(void *newcontent)
-{
-	if (newcontent)
-		free(newcontent);
-}
 
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {

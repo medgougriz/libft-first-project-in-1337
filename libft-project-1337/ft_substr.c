@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_substr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/18 18:25:18 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/19 09:59:06 by mgougriz         ###   ########.fr       */
+/*   Created: 2026/10/27 16:49:49 by mgougriz          #+#    #+#             */
+/*   Updated: 2026/10/27 20:37:48 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	char	*p;
+	char			*p;
 	unsigned int	i;
-	size_t	len_s;
+	size_t			len_s;
 
 	i = 0;
 	if (!s)

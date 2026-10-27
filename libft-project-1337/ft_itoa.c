@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_itoa.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/21 16:04:40 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/21 17:22:12 by mgougriz         ###   ########.fr       */
+/*   Created: 2026/10/27 16:44:58 by mgougriz          #+#    #+#             */
+/*   Updated: 2026/10/27 20:51:48 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-char	*ft_is_min(int n)
+static char	*ft_is_min(int n)
 {
 	char	*p;
 
@@ -25,7 +25,7 @@ char	*ft_is_min(int n)
 	return (p);
 }
 
-size_t	ft_size(int n)
+static size_t	ft_size(int n)
 {
 	size_t	i;
 
@@ -33,7 +33,7 @@ size_t	ft_size(int n)
 	if (n <= 0)
 		i = 1;
 	if (n < 0)
-		n = -n; // bima anana taha9a9na mn min int 9bl fa -n sayakon jayid lianana fi majal int;
+		n = -n;
 	while (n > 0)
 	{
 		n = n / 10;
@@ -42,24 +42,8 @@ size_t	ft_size(int n)
 	return (i);
 }
 
-char	*ft_itoa(int n)
+static char	*ft_add_str(char *p, unsigned int num, size_t size)
 {
-	size_t	size;
-	char	*p;
-
-	size = 0;
-	p = ft_is_min(n);
-	if (p)
-		return (p);
-	size = ft_size(n);
-	p = malloc( size * sizeof(char) + 1);
-	if (!p)
-		return (NULL);
-	if (n < 0)
-	{
-		p[0] = '-';
-		n = -n;
-	}
 	p[size] = '\0';
 	if (n == 0)
 		p[0] = '0';
@@ -70,4 +54,27 @@ char	*ft_itoa(int n)
 		n = n / 10;
 	}
 	return (p);
+}
+
+char	*ft_itoa(int n)
+{
+	size_t			size;
+	char			*p;
+	unsigned int	num;
+
+	size = 0;
+	p = ft_is_min(n);
+	if (p)
+		return (p);
+	size = ft_size(n);
+	p = malloc( size * sizeof(char) + 1);
+	if (!p)
+		return (NULL);
+	num = n;
+	if (n < 0)
+	{
+		p[0] = '-';
+		n = -n;
+	}
+	return (ft_add_str(p, num, size));
 }

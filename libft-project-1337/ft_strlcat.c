@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/26 14:03:22 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/26 14:03:28 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/27 20:51:48 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,20 +18,15 @@ size_t	ft_strlcat(char	*dest, const char *src, size_t size)
 	size_t	lensrc;
 	size_t	lendest;
 
+	if (!dest || !src)
+		return (0);
 	i = 0;
-//	if (!dest)
-//		return (0);
-//	if (!src)
-//		return (0);
-	//lendest = ft_strlen(dest);
 	lendest = 0;
 	while (lendest < size && dest[lendest])
 		lendest++;
 	lensrc = ft_strlen(src);
-	if (lendest >= size)
+	if (lendest == size)
 		return (lensrc + size);
-	if (!dest || !src)
-		return (0);
 	while (((lendest + i) < size - 1) && src[i])
 	{
 		dest[i + lendest] = src[i];

@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/26 11:36:45 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/26 13:37:17 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/27 20:51:48 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,6 @@ int	ft_memcmp(const void *s1, const void *s2, size_t n)
 	const unsigned char	*p1;
 	const unsigned char	*p2;
 
-	if ((s1 == s2) && s1)
-		return (0);
 	i = 0;
 	p1 = (const unsigned char *)s1;
 	p2 = (const unsigned char *)s2;
@@ -34,13 +32,4 @@ int	ft_memcmp(const void *s1, const void *s2, size_t n)
 		i++;
 	}
 	return (0);
-}
-
-#include <stdio.h>
-#include <string.h>
-
-int	main()
-{
-	printf("%d", ft_memcmp("heljo", "hello", -1));
-	//printf("%d", memcmp("heljo", "hello", -1));
 }

@@ -3,19 +3,31 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/17 18:36:09 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/20 16:56:10 by mgougriz         ###   ########.fr       */
+/*   Created: 2026/10/27 16:42:23 by mgougriz          #+#    #+#             */
+/*   Updated: 2026/10/27 20:51:48 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
+static int	ft_sign(char nptr)
+{
+	int	i;
+
+	i = 1;
+	if (nptr == '-')
+	{
+		i = -i;
+	}
+	return (i);
+}
+
 int	ft_atoi(const char *nptr)
 {
 	size_t	i;
-	int	sign;
+	int		sign;
 	long	result;
 
 	i = 0;
@@ -25,16 +37,9 @@ int	ft_atoi(const char *nptr)
 		return (0);
 	while (nptr[i] == ' ' || (nptr[i] >= 9 && nptr[i] <= 13))
 		i++;
-	while (nptr[i] == '-' || nptr[i] == '+')
+	if (nptr[i] == '-' || nptr[i] == '+')
 	{
-		if (nptr[i + 1] == '-' || nptr[i + 1] == '+')
-		{
-			return (0);
-		}
-		if (nptr[i] == '-')
-		{
-			sign = -sign;
-		}
+		sign = ft_sign(nptr[i]);
 		i++;
 	}
 	while (nptr[i] >= '0' && nptr[i] <= '9')

@@ -3,23 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strmapi.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/21 18:21:38 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/21 18:56:17 by mgougriz         ###   ########.fr       */
+/*   Created: 2026/10/27 16:49:01 by mgougriz          #+#    #+#             */
+/*   Updated: 2026/10/27 20:51:48 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-
-char	ft_upper(unsigned int n, char c)
-{
-	if ((n % 2) == 0 && c >= 'a' && c <= 'z')
-	{
-		return (c -32);
-	}
-	return (c);
-}
 
 char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 {

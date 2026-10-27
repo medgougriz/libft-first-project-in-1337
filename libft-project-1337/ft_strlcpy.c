@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strlcpy.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/15 14:59:23 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/26 09:54:42 by mgougriz         ###   ########.fr       */
+/*   Created: 2026/10/27 16:48:44 by mgougriz          #+#    #+#             */
+/*   Updated: 2026/10/27 20:51:48 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ size_t	ft_strlcpy(char *dest, const char *src, size_t size)
 	lensrc = ft_strlen(src);
 	if (size == 0)
 		return (lensrc);
-	if (!dest) //because dest null this does not work dest[0] = src[0] well crash;
+	if (!dest)
 		return (0);
 	while (i < size - 1 && src[i])
 	{

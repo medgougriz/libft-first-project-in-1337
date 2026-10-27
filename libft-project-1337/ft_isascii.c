@@ -6,13 +6,13 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 17:27:45 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/25 17:34:09 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/27 20:51:48 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 int	ft_isascii(int c)
 {
-	if (c <= 127 && c >= 0) //EOF to3alaj til9aiyan;
+	if (c <= 127 && c >= 0)
 	{
 		return (1);
 	}

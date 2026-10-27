@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 18:40:45 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/25 18:58:30 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/27 20:51:48 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,27 +28,3 @@ void	*ft_memset(void *s, int c, size_t n)
 	}
 	return (s);
 }
-
-//#include <stdio.h>
-
-/*int main(void)
-{
-    int v = 5;
-
-    printf("%d\n", v);
-
-    unsigned char *ff = (unsigned char *)&v;
-
-
-    printf("%u\n", (unsigned char)*ff);
-    *ff = 199;
-    *(ff + 1) = 250;
-    *(ff + 2) = 255;
-    *(ff + 3) = 255;
-
-
-
-    printf("%d\n", v);
-
-    return 0;
-}*/
