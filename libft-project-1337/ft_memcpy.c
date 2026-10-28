@@ -16,14 +16,16 @@ void	*ft_memcpy(void *dest, const void *src, size_t n)
 {
 	size_t			i;
 	unsigned char	*p1;
+	const unsigned char	*p2;
 
-	p1 = (unsigned char *)dest;
-	i = 0;
 	if (!dest && !src)
-		return (0);
+		return (NULL);
+	p1 = (unsigned char *)dest;
+	p2 = (const unsigned char *)src;
+	i = 0;
 	while (i < n)
 	{
-		p1[i] = ((const unsigned char *)src)[i];
+		p1[i] = p2[i];
 		i++;
 	}
 	return (dest);

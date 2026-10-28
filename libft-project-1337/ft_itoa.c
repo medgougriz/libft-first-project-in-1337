@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 16:44:58 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/27 20:51:48 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/28 10:40:25 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,13 +45,13 @@ static size_t	ft_size(int n)
 static char	*ft_add_str(char *p, unsigned int num, size_t size)
 {
 	p[size] = '\0';
-	if (n == 0)
+	if (num == 0)
 		p[0] = '0';
-	while (n > 0)
+	while (num > 0)
 	{
 		size--;
-		p[size] = ((n % 10) + '0');
-		n = n / 10;
+		p[size] = ((num % 10) + '0');
+		num = num / 10;
 	}
 	return (p);
 }
@@ -74,7 +74,7 @@ char	*ft_itoa(int n)
 	if (n < 0)
 	{
 		p[0] = '-';
-		n = -n;
+		num = -n;
 	}
 	return (ft_add_str(p, num, size));
 }

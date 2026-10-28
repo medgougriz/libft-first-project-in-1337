@@ -14,23 +14,22 @@
 
 void	*ft_memchr(const void *s, int c, size_t n)
 {
-	size_t	i;
-	unsigned char	*p;
-	unsigned char	*p2;
+	size_t				i;
+	const unsigned char	*p;
+	unsigned char		*p2;
 
-	i = 0;
-	p = NULL;
-	p2 = (unsigned char *)s;
 	if (!s)
 		return (NULL);
+	i = 0;
+	p = (unsigned char *)s;
+	p2 = (unsigned char)c;
 	while (i < n)
 	{
-		if (p2[i] == c)
+		if (p[i] == p2)
 		{
-			p = &p2[i];
-			return ((unsigned char *)p);
+			return ((void *)(p + i));
 		}
 		i++;
 	}
-	return ((unsigned char *)p);
+	return (NULL);
 }

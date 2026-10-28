@@ -66,10 +66,10 @@ static int	ft_countchar(char **arr, char const *s, char c)
 	j = 0;
 	while (s[i])
 	{
-		len = 0;
-		while (s[i] == c && s[i])
+		while (s[i] && s[i] == c)
 			i++;
-		while (s[i] != c && s[i])
+		len = 0;
+		while (s[i] && s[i] != c)
 		{
 			len++;
 			i++;
@@ -90,6 +90,8 @@ char	**ft_split(char const *s, char c)
 	size_t	size;
 	char	**arr;
 
+	if (!s)
+		return (NULL);
 	size = ft_count_size(s, c);
 	arr = malloc((size + 1) * sizeof(char *));
 	if (!arr)
