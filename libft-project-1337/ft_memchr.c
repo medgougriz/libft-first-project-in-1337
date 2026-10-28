@@ -16,7 +16,7 @@ void	*ft_memchr(const void *s, int c, size_t n)
 {
 	size_t				i;
 	const unsigned char	*p;
-	unsigned char		*p2;
+	unsigned char		p2;
 
 	if (!s)
 		return (NULL);
