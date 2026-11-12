@@ -19,7 +19,7 @@ void	ft_lstiter(t_list *lst, void (*f)(void *))
 	if (lst && f)
 	{
 		current = lst;
-		while(current != NULL)
+		while (current != NULL)
 		{
 			f(current->content);
 			current = current->next;

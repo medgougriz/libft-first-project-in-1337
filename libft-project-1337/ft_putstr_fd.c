@@ -21,7 +21,7 @@ void	ft_putstr_fd(char *s, int fd)
 	if (!s)
 		return ;
 	len = ft_strlen(s);
-	while(i < len)
+	while (i < len)
 	{
 		ft_putchar_fd(s[i], fd);
 		i++;

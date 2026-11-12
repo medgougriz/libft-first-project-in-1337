@@ -14,16 +14,16 @@
 
 char	*ft_strrchr(const char *s, int c)
 {
-	size_t	i;
+	size_t		i;
 	const char	*p;
-	char	cc;
+	char		cc;
 
 	if (!s)
 		return (NULL);
 	i = 0;
 	p = NULL;
 	cc = (char)c;
-	while(s[i])
+	while (s[i])
 	{
 		if (s[i] == cc)
 			p = &s[i];

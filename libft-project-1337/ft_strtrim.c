@@ -49,7 +49,7 @@ char	*ft_strtrim(char const *s1, char const *set)
 	}
 	size = len - i;
 	p = malloc(size * sizeof(char) + 1);
-	if(!p)
+	if (!p)
 		return (NULL);
 	ft_strlcpy(p, &s1[i], size + 1);
 	return (p);

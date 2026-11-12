@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 16:48:24 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/28 13:53:49 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/12 09:54:18 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,11 +39,15 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	size_t	len;
 	char	*p;
 
+	if (!s1)
+		return (ft_strdup(s2));
+	if (!s2)
+		return (ft_strdup(s1));
 	if (!s1 || !s2)
 		return (NULL);
 	len = ft_strlen(s1) + ft_strlen(s2);
 	p = malloc((len * sizeof(char)) + 1);
-	if(!p)
+	if (!p)
 		return (NULL);
 	return (ft_cpy(p, s1, s2));
 }

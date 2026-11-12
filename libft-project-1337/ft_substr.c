@@ -27,11 +27,11 @@ static void	ft_add(char *dest, char const *src, unsigned int start, size_t len)
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	char			*p;
-	size_t			len_s;
+	char	*p;
+	size_t	len_s;
 
 	if (!s)
-                return (NULL);
+		return (NULL);
 	len_s = ft_strlen(s);
 	if (start >= len_s)
 	{
@@ -44,7 +44,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	if (start + len > len_s)
 		len = len_s - start;
 	p = malloc((len * sizeof(char)) + 1);
-	if(!p)
+	if (!p)
 		return (NULL);
 	ft_add(p, s, start, len);
 	return (p);

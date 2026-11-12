@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 16:44:58 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/28 10:40:25 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/10/31 11:03:00 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static char	*ft_is_min(int n)
 {
 	char	*p;
 
-	if (n != -2147483648)
+	if (n != INT_MIN)
 		return (NULL);
 	p = malloc(11 * sizeof(char) + 1);
 	if (!p)
@@ -67,14 +67,14 @@ char	*ft_itoa(int n)
 	if (p)
 		return (p);
 	size = ft_size(n);
-	p = malloc( size * sizeof(char) + 1);
+	p = malloc(size * sizeof(char) + 1);
 	if (!p)
 		return (NULL);
-	num = n;
+	num = (unsigned int)n;
 	if (n < 0)
 	{
 		p[0] = '-';
-		num = -n;
+		num = (unsigned int)(-n);
 	}
 	return (ft_add_str(p, num, size));
 }

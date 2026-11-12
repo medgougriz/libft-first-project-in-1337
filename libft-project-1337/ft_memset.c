@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 18:40:45 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/27 20:51:48 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/03 13:59:45 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	*ft_memset(void *s, int c, size_t n)
 	unsigned char	*p;
 
 	if (!s)
-		return (0);
+		return (NULL);
 	if (n == 0)
 		return (s);
 	p = (unsigned char *)s;
@@ -28,5 +28,5 @@ void	*ft_memset(void *s, int c, size_t n)
 		p[i] = (unsigned char)c;
 		i++;
 	}
-	return (s);
+	return ((void *)s);
 }

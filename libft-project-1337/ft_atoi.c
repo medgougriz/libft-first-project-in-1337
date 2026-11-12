@@ -6,45 +6,48 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 16:42:23 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/10/27 20:51:48 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/12 11:22:11 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static int	ft_sign(char nptr)
+static int	ft_sign(char nptr, size_t *i)
 {
-	int	i;
+	int	sign;
 
-	i = 1;
-	if (nptr == '-')
+	sign = 1;
+	if (nptr == '-' || nptr == '+')
 	{
-		i = -i;
+		if (nptr == '-')
+		{
+			sign = -sign;
+		}
+		*i = *i + 1;
 	}
-	return (i);
+	return (sign);
 }
 
 int	ft_atoi(const char *nptr)
 {
-	size_t	i;
-	int		sign;
-	long	result;
+	size_t			i;
+	int				sign;
+	size_t			result;
 
 	i = 0;
-	sign = 1;
 	result = 0;
 	if (!nptr)
 		return (0);
 	while (nptr[i] == ' ' || (nptr[i] >= 9 && nptr[i] <= 13))
 		i++;
-	if (nptr[i] == '-' || nptr[i] == '+')
-	{
-		sign = ft_sign(nptr[i]);
-		i++;
-	}
+	sign = ft_sign(nptr[i], &i);
 	while (nptr[i] >= '0' && nptr[i] <= '9')
 	{
 		result = (result * 10) + (nptr[i] - '0');
+		if (result > LONG_MAX && sign == -1)
+			return (0);
+		else if (result > LONG_MAX && sign == 1)
+			return (-1);
 		i++;
 	}
 	return ((int)(result * sign));

@@ -12,10 +12,10 @@
 
 #include "libft.h"
 
-unsigned int ft_lstsize(t_list *lst)
+unsigned int	ft_lstsize(t_list *lst)
 {
 	unsigned int	size;
-	t_list	*now;
+	t_list			*now;
 
 	size = 0;
 	now = lst;
